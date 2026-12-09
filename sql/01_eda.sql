@@ -26,8 +26,6 @@ GROUP BY
 ORDER BY
     "Utbildningar" DESC;
 
-
-
 -- 1c. Rejected applications per education area
 SELECT
     "Utbildningsområde",
@@ -42,6 +40,7 @@ ORDER BY
     "Avslagna_ansökningar" DESC;
 
 -- 1d. Granted applications by education name in Data/IT
+
 SELECT 
   "Utbildningsområde",
   COUNT(*) AS granted_applications
@@ -57,6 +56,18 @@ GROUP BY
 
 
 -- 1e. Rejected applications by education name in Data/IT
+SELECT 
+  "Utbildningsområde",
+  COUNT(*) AS granted_applications
+FROM 
+  main.applications
+WHERE 
+  "Utbildningsområde" = 'Data/IT'
+AND
+  "Beslut" = 'Avslag'
+GROUP BY
+  "Utbildningsområde";
+
 
 
 -- 1f. Granted applications by provider and education name
