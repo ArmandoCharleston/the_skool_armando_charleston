@@ -13,6 +13,8 @@ GROUP BY
 ORDER BY
     "Antal ansökningar" DESC;
 
+
+
 -- 1b. Granted applications per education area
 SELECT
     "Utbildningsområde",
@@ -25,6 +27,8 @@ GROUP BY
     "Utbildningsområde"
 ORDER BY
     "Utbildningar" DESC;
+
+
 
 -- 1c. Rejected applications per education area
 SELECT
@@ -39,10 +43,11 @@ GROUP BY
 ORDER BY
     "Avslagna_ansökningar" DESC;
 
--- 1d. Granted applications by education name in Data/IT
 
+
+-- 1d. Granted applications by education name in Data/IT
 SELECT 
-  "Utbildningsområde",
+  "Utbildningsnamn",
   COUNT(*) AS granted_applications
 FROM 
   main.applications
@@ -51,26 +56,32 @@ WHERE
 AND
   "Beslut" = 'Beviljad'
 GROUP BY
-  "Utbildningsområde";
+  "Utbildningsnamn"
+ORDER BY
+  granted_applications DESC;
 
 
 
 -- 1e. Rejected applications by education name in Data/IT
 SELECT 
-  "Utbildningsområde",
-  COUNT(*) AS granted_applications
+  "Utbildningsnamn",
+  COUNT(*) AS "rejected_applications"
 FROM 
   main.applications
 WHERE 
   "Utbildningsområde" = 'Data/IT'
 AND
   "Beslut" = 'Avslag'
-GROUP BY
-  "Utbildningsområde";
+GROUP BY 
+  "Utbildningsnamn" 
+ORDER BY
+"rejected_applications" DESC;
 
 
 
 -- 1f. Granted applications by provider and education name
+
+
 
 
 -- 1g. Top 5 counties by granted applications
