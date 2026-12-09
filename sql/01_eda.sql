@@ -101,6 +101,21 @@ ORDER BY
 
 -- 1g. Top 5 counties by granted applications
 
+SELECT 
+  "Län",
+  COUNT(*) AS granted_applications
+FROM 
+  main.applications
+WHERE NOT 
+  "Län" = 'Flera kommuner'
+AND
+  "Beslut" = 'Beviljad'
+GROUP BY 
+  "län"
+ORDER BY
+  granted_applications DESC
+LIMIT 5;
+
 
 -- 1h. Share of distance and on-site education
 
