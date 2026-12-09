@@ -147,3 +147,28 @@ ORDER BY
 
 
 -- 1i. Education names containing the word AI
+SELECT
+  "Utbildningsnamn",
+  COUNT(*) AS applications
+FROM
+  main.applications
+WHERE
+  "Utbildningsnamn" LIKE '%AI%'
+  AND
+  "Beslut" = 'Beviljad'
+    GROUP BY
+  "Utbildningsnamn"
+ORDER BY
+  applications DESC
+;
+
+--1i.2. Education names containing the word AI using regex
+SELECT
+    COUNT(*) AS ai_applications
+FROM
+    main.applications
+WHERE
+    regexp_matches("Utbildningsnamn", '\bAI\b', 'i')
+ORDER BY 
+  ai_applications DESC
+;
