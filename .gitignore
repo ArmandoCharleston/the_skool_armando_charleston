@@ -1,0 +1,43 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# DuckDB generated files
+*.duckdb
+*.duckdb.wal
+
+# Vim temporary files
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+
+# VS Code settings
+.vscode/
+
+# Environment variables
+.env
