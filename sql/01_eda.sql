@@ -1,0 +1,49 @@
+-- ==========================================
+-- Task 1 - Exploratory Data Analysis
+-- ==========================================
+
+-- 1a. Number of applications per education area
+SELECT
+    "Utbildningsområde",
+    COUNT(*) AS "Antal ansökningar"
+FROM
+    main.applications
+GROUP BY
+    "Utbildningsområde"
+ORDER BY
+    "Antal ansökningar" DESC;
+
+-- 1b. Granted applications per education area
+SELECT
+    "Utbildningsområde",
+    COUNT(*) AS "Utbildningar"
+FROM
+    main.applications
+WHERE
+    "Beslut" = "Beviljad"
+GROUP BY
+    "Utbildningsområde"
+ORDER BY
+    "Utbildningar" DESC;
+
+
+
+-- 1c. Rejected applications per education area
+
+
+-- 1d. Granted applications by education name in Data/IT
+
+
+-- 1e. Rejected applications by education name in Data/IT
+
+
+-- 1f. Granted applications by provider and education name
+
+
+-- 1g. Top 5 counties by granted applications
+
+
+-- 1h. Share of distance and on-site education
+
+
+-- 1i. Education names containing the word AI
