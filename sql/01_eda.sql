@@ -80,7 +80,22 @@ ORDER BY
 
 
 -- 1f. Granted applications by provider and education name
-
+SELECT 
+  "Utbildningsanordnare administrativ enhet",
+  "Utbildningsnamn",
+  COUNT(*) AS granted_applications
+FROM
+  main.applications
+WHERE
+  "Beslut" = 'Beviljad'
+  AND
+  "Utbildningsområde" = 'Data/IT'
+GROUP BY
+  "Utbildningsanordnare administrativ enhet",
+  "Utbildningsnamn"
+ORDER BY
+  granted_applications DESC 
+  ;
 
 
 
