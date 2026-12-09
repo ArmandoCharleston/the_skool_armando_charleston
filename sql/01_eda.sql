@@ -119,5 +119,31 @@ LIMIT 5;
 
 -- 1h. Share of distance and on-site education
 
+SELECT
+    "Utbildningsområde",
+
+    COUNT(*) AS total_applications,
+
+    COUNT(*) FILTER (
+        WHERE "Studieform" = 'Distans'
+    ) AS distance_applications,
+
+    COUNT(*) FILTER (
+        WHERE "Studieform" = 'Bunden'
+    ) AS onsite_applications,
+
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE "Studieform" = 'Distans'
+        ) / COUNT(*), 2
+    ) AS distance_percentage,
+FROM
+    main.applications
+GROUP BY
+    "Utbildningsområde"
+ORDER BY
+    total_applications DESC 
+;
+
 
 -- 1i. Education names containing the word AI
