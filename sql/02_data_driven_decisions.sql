@@ -59,7 +59,7 @@ FROM
     main.applications
 WHERE
     "Beslut" = 'Avslag'
-    AND "Utbildningsområde" = 'Data/it'
+    AND "Utbildningsområde" = 'Data/IT'
 
 ORDER BY
     education_name ASC
