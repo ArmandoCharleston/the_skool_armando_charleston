@@ -43,6 +43,29 @@ ORDER BY
 -- Det kan vara ett intressant underlag inför framtida utbildningsansökningar. Det garanterar däremot inte att framtida ansökningar kommer att beviljas.
 -- 2b. Set Operations
 
+SELECT
+    LOWER(TRIM("Utbildningsnamn")) AS education_name
+FROM
+    main.applications
+WHERE
+    "Beslut" = 'Beviljad'
+    AND "Utbildningsområde" = 'Data/IT'
+
+EXCEPT
+
+SELECT
+    LOWER(TRIM("Utbildningsnamn")) AS education_name
+FROM
+    main.applications
+WHERE
+    "Beslut" = 'Avslag'
+    AND "Utbildningsområde" = 'Data/it'
+
+ORDER BY
+    education_name ASC
+LIMIT 10;
+
+
 
 
 
