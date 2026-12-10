@@ -69,5 +69,37 @@ LIMIT 10;
 
 
 
-
+-- Hur många beviljade och avslagna ansökningar inom Data/IT är relaterade till IT-säkerhet och cybersäkerhet?
+-- Varför är frågan relevant för The Skool?
+-- Genom att analysera utbildningar inom IT-säkerhet kan The Skool undersöka hur många ansökningar som har beviljats respektive avslagits inom detta område.
 -- 2c. Regular Expressions
+
+SELECT
+    LOWER(TRIM("Utbildningsnamn")) AS education_name,
+
+    COUNT(*) AS total_applications,
+
+    COUNT(*) FILTER (
+        WHERE "Beslut" = 'Beviljad'
+    ) AS granted_applications,
+
+    COUNT(*) FILTER (
+        WHERE "Beslut" = 'Avslag'
+    ) AS rejected_applications
+
+FROM
+    main.applications
+
+WHERE
+    "Utbildningsområde" = 'Data/IT'
+    AND regexp_matches(        
+       "Utbildningsnamn",
+        'cyber|security|säkerhet',
+         'i'
+        )   
+
+GROUP BY
+    LOWER(TRIM("Utbildningsnamn"))
+
+ORDER BY
+    total_applications DESC;
