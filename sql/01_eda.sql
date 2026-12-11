@@ -15,18 +15,18 @@ ORDER BY
 
 
 
--- 1b. Granted applications per education area
+-- 1b. Granted applications per education area-- 1b. Granted applications per education area
 SELECT
     "Utbildningsområde",
-    COUNT(*) AS "Utbildningar"
-FROM
+    COUNT(*) AS granted_applications
+FROM 
     main.applications
-WHERE
-    "Beslut" = "Beviljad"
-GROUP BY
+WHERE 
+    "Beslut" = 'Beviljad'
+GROUP BY 
     "Utbildningsområde"
 ORDER BY
-    "Utbildningar" DESC;
+     granted_applications DESC;
 
 
 
@@ -37,7 +37,7 @@ SELECT
 FROM
     main.applications
 WHERE
-    "Beslut" = "Avslag"
+    "Beslut" = 'Avslag'
 GROUP BY
     "Utbildningsområde"
 ORDER BY
@@ -47,7 +47,7 @@ ORDER BY
 
 -- 1d. Granted applications by education name in Data/IT
 SELECT 
-  "Utbildningsnamn",
+  LOWER(TRIM("Utbildningsnamn"))AS education_name,
   COUNT(*) AS granted_applications
 FROM 
   main.applications
@@ -56,7 +56,7 @@ WHERE
 AND
   "Beslut" = 'Beviljad'
 GROUP BY
-  "Utbildningsnamn"
+  LOWER(TRIM("Utbildningsnamn"))
 ORDER BY
   granted_applications DESC;
 
@@ -64,7 +64,7 @@ ORDER BY
 
 -- 1e. Rejected applications by education name in Data/IT
 SELECT 
-  "Utbildningsnamn",
+  LOWER(TRIM("Utbildningsnamn"))AS education_name,
   COUNT(*) AS "rejected_applications"
 FROM 
   main.applications
@@ -73,7 +73,7 @@ WHERE
 AND
   "Beslut" = 'Avslag'
 GROUP BY 
-  "Utbildningsnamn" 
+  LOWER(TRIM("Utbildningsnamn"))
 ORDER BY
 "rejected_applications" DESC;
 
@@ -82,7 +82,7 @@ ORDER BY
 -- 1f. Granted applications by provider and education name
 SELECT 
   "Utbildningsanordnare administrativ enhet",
-  "Utbildningsnamn",
+  LOWER(TRIM("Utbildningsnamn"))AS education_name,
   COUNT(*) AS granted_applications
 FROM
   main.applications
@@ -92,7 +92,7 @@ WHERE
   "Utbildningsområde" = 'Data/IT'
 GROUP BY
   "Utbildningsanordnare administrativ enhet",
-  "Utbildningsnamn"
+  LOWER(TRIM("Utbildningsnamn"))
 ORDER BY
   granted_applications DESC 
   ;
@@ -137,6 +137,12 @@ SELECT
             WHERE "Studieform" = 'Distans'
         ) / COUNT(*), 2
     ) AS distance_percentage,
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE "Studieform" = 'Bunden'
+        ) / COUNT(*), 2
+    ) AS onsite_percentage
+
 FROM
     main.applications
 GROUP BY
@@ -162,13 +168,3 @@ ORDER BY
   applications DESC
 ;
 
---1i.2. Education names containing the word AI using regex
-SELECT
-    COUNT(*) AS ai_applications
-FROM
-    main.applications
-WHERE
-    regexp_matches("Utbildningsnamn", '\bAI\b', 'i')
-ORDER BY 
-  ai_applications DESC
-;

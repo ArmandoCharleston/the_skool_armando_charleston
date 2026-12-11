@@ -32,7 +32,8 @@ SELECT
 FROM
     education_counts
 ORDER BY
-    "Utbildningsområde" ASC  
+    "Utbildningsområde" ASC ,
+    education_rank ASC
 ;
 
 
@@ -63,7 +64,7 @@ WHERE
 
 ORDER BY
     education_name ASC
-LIMIT 10;
+;
 
 
 
